@@ -1,4 +1,4 @@
-// Flow: load the data, run and check every version, print CSV.
+// Flow: load the data, run and check every version, print a table.
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
@@ -14,11 +14,41 @@ struct Version {
 
 static const Version versions[] = {
     {"cpu-linear", cpuLinear},  // reference, keep first
-    {"cpu-parallel", cpuParallel},
+    {"cpu-parallel", cpuParallel},  // baseline, keep second
     {"gpu-naive", gpuNaive},
 };
 
+static const int nVersions = sizeof(versions) / sizeof(versions[0]);
+
 static bool faster(const Times &a, const Times &b) { return a.total < b.total; }
+
+// Run a version REPEAT times and return the median.
+static Times measure(const Version &v, const Input &in, int *result) {
+    Times runs[REPEAT];
+    for (int k = 0; k < REPEAT; k++) runs[k] = v.classify(in, result);
+    std::sort(runs, runs + REPEAT, faster);
+    return runs[REPEAT / 2];
+}
+
+static void printTime(double ms) {
+    if (ms > 0) printf(" %9.2f", ms);
+    else        printf(" %9s", "-");
+}
+
+static void printRow(const char *name, const Times &t, int nPackets, const Times &cpu1,
+                     const Times &cpuAll, bool ok) {
+    printf("%-13s", name);
+    if (t.total == 0) { printf(" not implemented\n"); return; }
+    printTime(t.copyIn);
+    printTime(t.kernel);
+    printTime(t.copyOut);
+    printTime(t.total);
+    printf(" %9.2f", nPackets / t.total / 1e3);
+    printf(" %9.2fx", cpu1.total / t.total);
+    if (cpuAll.total > 0) printf(" %11.2fx", cpuAll.total / t.total);
+    else                  printf(" %12s", "-");
+    printf("   %s\n", ok ? "ok" : "WRONG");
+}
 
 int main(int argc, char **argv) {
     int nRules    = argc > 1 ? atoi(argv[1]) : 1024;
@@ -38,26 +68,26 @@ int main(int argc, char **argv) {
     loadPackets(packets, nPackets);
     Input in = {packets, nPackets, rules, nRules, blockSize};
 
-    printf("version,rules,packets,block,copy_in_ms,kernel_ms,copy_out_ms,total_ms,mpps,check\n");
-    for (const Version &v : versions) {
-        // 2. Run, keep the median time
-        Times runs[REPEAT];
-        for (int k = 0; k < REPEAT; k++) runs[k] = v.classify(in, result);
-        std::sort(runs, runs + REPEAT, faster);
-        Times t = runs[REPEAT / 2];
-        if (t.total == 0) {
-            fprintf(stderr, "%s: not implemented\n", v.name);
-            continue;
-        }
-
-        // 3. Check against the reference
-        if (&v == versions) memcpy(expected, result, nPackets * sizeof(int));
-        bool ok = memcmp(expected, result, nPackets * sizeof(int)) == 0;
-
-        // 4. Report
-        printf("%s,%d,%d,%d,%.3f,%.3f,%.3f,%.3f,%.2f,%s\n", v.name, nRules, nPackets, blockSize,
-               t.copyIn, t.kernel, t.copyOut, t.total, nPackets / t.total / 1e3, ok ? "ok" : "WRONG");
+    // 2. Run every version and compare its results with the reference
+    Times times[nVersions];
+    bool ok[nVersions];
+    for (int v = 0; v < nVersions; v++) {
+        int *out = v == 0 ? expected : result;
+        times[v] = measure(versions[v], in, out);
+        ok[v] = memcmp(expected, out, nPackets * sizeof(int)) == 0;
     }
+
+    // 3. Report
+    int matched = 0;
+    for (int i = 0; i < nPackets; i++) matched += expected[i] != NO_MATCH;
+    printf("\n%d rules, %d packets (%.1f%% match a rule), %d threads per block\n", nRules, nPackets,
+           100.0 * matched / nPackets, blockSize);
+    printf("Times in ms, median of %d runs\n\n", REPEAT);
+    printf("%-13s %9s %9s %9s %9s %9s %10s %12s   %s\n", "version", "copy in", "kernel", "copy out",
+           "total", "Mpkt/s", "vs 1 core", "vs all cores", "check");
+    for (int v = 0; v < nVersions; v++)
+        printRow(versions[v].name, times[v], nPackets, times[0], times[1], ok[v]);
+    printf("\n");
 
     free(rules);
     free(packets);
