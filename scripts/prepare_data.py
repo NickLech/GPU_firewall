@@ -25,7 +25,10 @@ def read_pcap(path):
     with gzip.open(path) as f:
         f.read(24)  # file header
         try:
-            while len(header := f.read(16)) == 16:
+            while True:
+                header = f.read(16)
+                if len(header) < 16:
+                    return
                 size = struct.unpack("<I", header[8:12])[0]
                 data = f.read(size)
                 if len(data) < size:
