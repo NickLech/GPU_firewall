@@ -51,3 +51,4 @@ void loadRules(Rule *rules, int nRules);
 Times cpuLinear(const Input &in, int *result);
 Times cpuParallel(const Input &in, int *result);
 Times gpuNaive(const Input &in, int *result);
+Times gpuConstant(const Input &in, int *result);

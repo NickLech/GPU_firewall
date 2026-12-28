@@ -13,9 +13,10 @@ struct Version {
 };
 
 static const Version versions[] = {
-    {"cpu-linear", cpuLinear},  // reference, keep first
-    {"cpu-parallel", cpuParallel},  // baseline, keep second
+    {"cpu-linear", cpuLinear},  // reference
+    {"cpu-parallel", cpuParallel},  // baseline
     {"gpu-naive", gpuNaive},
+    {"gpu-constant", gpuConstant},
 };
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
