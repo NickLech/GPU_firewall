@@ -1,0 +1,48 @@
+=== 1 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      1.61      0.64      4.97    210.98     11.91x        1.66x   ok
+gpu-streams           -         -         -      4.95    211.71     11.95x        1.67x   ok
+=== 1 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     20.43      0.64     23.79     44.07     13.87x        2.14x   ok
+gpu-streams           -         -         -     23.77     44.12     13.89x        2.15x   ok
+=== 2 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      1.61      0.64      4.97    211.02     14.72x        1.32x   ok
+gpu-streams           -         -         -      4.04    259.42     18.10x        1.62x   ok
+=== 2 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     20.44      0.64     23.80     44.05     13.22x        2.25x   ok
+gpu-streams           -         -         -     22.20     47.24     14.18x        2.42x   ok
+=== 4 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      1.61      0.65      4.97    210.82     11.89x        1.27x   ok
+gpu-streams           -         -         -      3.55    295.78     16.68x        1.77x   ok
+=== 4 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     20.46      0.64     23.82     44.02     13.87x        2.46x   ok
+gpu-streams           -         -         -     21.39     49.03     15.45x        2.74x   ok
+=== 8 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      2.23      0.65      5.60    187.34      8.84x        1.17x   ok
+gpu-streams           -         -         -      3.36    311.79     14.71x        1.94x   ok
+=== 8 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     20.46      0.64     23.82     44.03     12.99x        2.18x   ok
+gpu-streams           -         -         -     21.01     49.92     14.73x        2.47x   ok
+=== 16 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      1.61      0.64      4.98    210.60     10.41x        2.48x   ok
+gpu-streams           -         -         -      3.22    325.75     16.11x        3.84x   ok
+=== 16 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     20.46      0.64     23.82     44.02     13.01x        2.37x   ok
+gpu-streams           -         -         -     20.77     50.47     14.91x        2.71x   ok
+=== 32 streams, 64 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72      1.61      0.65      4.98    210.56      9.95x        1.31x   ok
+gpu-streams           -         -         -      3.13    335.33     15.85x        2.09x   ok
+=== 32 streams, 1024 rules
+version         copy in    kernel  copy out     total    Mpkt/s  vs 1 core vs all cores   check
+gpu-pinned         2.72     23.07      0.65     26.44     39.65     13.61x        2.27x   ok
+gpu-streams           -         -         -     21.46     48.87     16.78x        2.79x   ok
