@@ -52,3 +52,11 @@ Times cpuLinear(const Input &in, int *result);
 Times cpuParallel(const Input &in, int *result);
 Times gpuNaive(const Input &in, int *result);
 Times gpuConstant(const Input &in, int *result);
+Times gpuPinned(const Input &in, int *result);
+Times gpuStreams(const Input &in, int *result);
+
+Times gpuPinned(const Input &in, int *result);
+
+// Defined in gpu/naive.cu, also used by pinned.cu and streams.cu
+__global__ void naiveKernel(const Packet *packets, int nPackets,
+                            const Rule *rules, int nRules, int *result);

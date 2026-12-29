@@ -17,6 +17,8 @@ static const Version versions[] = {
     {"cpu-parallel", cpuParallel},  // baseline
     {"gpu-naive", gpuNaive},
     {"gpu-constant", gpuConstant},
+    {"gpu-pinned", gpuPinned},
+    {"gpu-streams", gpuStreams},
 };
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
