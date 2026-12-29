@@ -4,7 +4,7 @@
 #include "util.h"
 
 #ifndef N_STREAMS
-#define N_STREAMS 4
+#define N_STREAMS 8
 #endif
 
 Times gpuStreams(const Input &in, int *result) {
