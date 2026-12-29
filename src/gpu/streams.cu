@@ -3,7 +3,9 @@
 #include "classifier.h"
 #include "util.h"
 
+#ifndef N_STREAMS
 #define N_STREAMS 4
+#endif
 
 Times gpuStreams(const Input &in, int *result) {
     Times t = {0, 0, 0, 0};
