@@ -3,7 +3,7 @@
 #include "../tuple.h"
 #include "util.h"
 
-Times cpuTss(const Input &in, int *result) {
+Times cpuTssParallel(const Input &in, int *result) {
     Times t = {0, 0, 0, 0};
 
     // Setup, not timed: put the rules in the hash table

@@ -56,7 +56,7 @@ Times gpuPinned(const Input &in, int *result);
 Times gpuStreams(const Input &in, int *result);
 
 Times cpuTssSingle(const Input &in, int *result);
-Times cpuTss(const Input &in, int *result);
+Times cpuTssParallel(const Input &in, int *result);
 
 // Defined in linear/gpu/naive.cu, also used by pinned.cu and streams.cu
 __global__ void naiveKernel(const Packet *packets, int nPackets,

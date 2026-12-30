@@ -20,7 +20,7 @@ static const Version versions[] = {
     {"gpu-pinned", gpuPinned},
     {"gpu-streams", gpuStreams},
     {"cpu-tss-single", cpuTssSingle},
-    {"cpu-tss", cpuTss},
+    {"cpu-tss-parallel", cpuTssParallel},
 };
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
