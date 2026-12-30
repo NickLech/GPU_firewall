@@ -2,7 +2,7 @@
 #include "classifier.h"
 #include "util.h"
 
-Times cpuLinear(const Input &in, int *result) {
+Times cpuSingle(const Input &in, int *result) {
     double start = nowMs();
     for (int i = 0; i < in.nPackets; i++) {
         result[i] = NO_MATCH;
