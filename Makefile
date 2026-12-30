@@ -1,9 +1,10 @@
 NVCC      ?= nvcc
 NVCCFLAGS ?= -O3 -std=c++11 -Xcompiler -fopenmp
 
-SRC := $(wildcard src/*.cu src/*/*.cu)
+SRC := $(shell find src -name "*.cu")
+HDR := $(shell find src -name "*.h")
 
-classifier: $(SRC) $(wildcard src/common/*.h)
+classifier: $(SRC) $(HDR)
 	$(NVCC) $(NVCCFLAGS) -Isrc/common $(SRC) -o $@
 
 clean:

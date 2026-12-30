@@ -13,12 +13,14 @@ struct Version {
 };
 
 static const Version versions[] = {
-    {"cpu-linear", cpuLinear},  // reference
-    {"cpu-parallel", cpuParallel},  // baseline
+    {"cpu-single", cpuSingle},
+    {"cpu-parallel", cpuParallel},
     {"gpu-naive", gpuNaive},
     {"gpu-constant", gpuConstant},
     {"gpu-pinned", gpuPinned},
     {"gpu-streams", gpuStreams},
+    {"cpu-tss-single", cpuTssSingle},
+    {"cpu-tss", cpuTss},
 };
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
@@ -76,6 +78,7 @@ int main(int argc, char **argv) {
     bool ok[nVersions];
     for (int v = 0; v < nVersions; v++) {
         int *out = v == 0 ? expected : result;
+        std::fill(out, out + nPackets, -2);  // clear the previous version's results
         times[v] = measure(versions[v], in, out);
         ok[v] = memcmp(expected, out, nPackets * sizeof(int)) == 0;
     }

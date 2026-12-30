@@ -48,15 +48,16 @@ void loadRules(Rule *rules, int nRules);
 
 // The versions to compare, one per file. Each one writes to result[i] the index
 // of the first rule matching packet i, or NO_MATCH.
-Times cpuLinear(const Input &in, int *result);
+Times cpuSingle(const Input &in, int *result);
 Times cpuParallel(const Input &in, int *result);
 Times gpuNaive(const Input &in, int *result);
 Times gpuConstant(const Input &in, int *result);
 Times gpuPinned(const Input &in, int *result);
 Times gpuStreams(const Input &in, int *result);
 
-Times gpuPinned(const Input &in, int *result);
+Times cpuTssSingle(const Input &in, int *result);
+Times cpuTss(const Input &in, int *result);
 
-// Defined in gpu/naive.cu, also used by pinned.cu and streams.cu
+// Defined in linear/gpu/naive.cu, also used by pinned.cu and streams.cu
 __global__ void naiveKernel(const Packet *packets, int nPackets,
                             const Rule *rules, int nRules, int *result);
