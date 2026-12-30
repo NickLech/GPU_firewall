@@ -42,7 +42,7 @@ static void printTime(double ms) {
 
 static void printRow(const char *name, const Times &t, int nPackets, const Times &cpu1,
                      const Times &cpuAll, bool ok) {
-    printf("%-15s", name);
+    printf("%-17s", name);
     if (t.total == 0) { printf(" not implemented\n"); return; }
     printTime(t.copyIn);
     printTime(t.kernel);
@@ -89,7 +89,7 @@ int main(int argc, char **argv) {
     printf("\n%d rules, %d packets (%.1f%% match a rule), %d threads per block\n", nRules, nPackets,
            100.0 * matched / nPackets, blockSize);
     printf("Times in ms, median of %d runs\n\n", REPEAT);
-    printf("%-15s %9s %9s %9s %9s %9s %10s %12s   %s\n", "version", "copy in", "kernel", "copy out",
+    printf("%-17s %9s %9s %9s %9s %9s %10s %12s   %s\n", "version", "copy in", "kernel", "copy out",
            "total", "Mpkt/s", "vs 1 core", "vs all cores", "check");
     for (int v = 0; v < nVersions; v++)
         printRow(versions[v].name, times[v], nPackets, times[0], times[1], ok[v]);
