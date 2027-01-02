@@ -1,0 +1,880 @@
+
+64 rules, 1048576 packets (23.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     50.70     20.68          1.00x            0.25x  ok
+cpu-parallel              -         -         -     12.70     82.54          3.99x            1.00x  ok
+gpu-naive              2.85      1.62      0.74      5.21    201.11          9.72x            2.44x  ok
+gpu-constant           2.85      1.07      0.74      4.66    225.21         10.89x            2.73x  ok
+gpu-pinned             2.72      1.61      0.64      4.98    210.64         10.18x            2.55x  ok
+gpu-streams               -         -         -      3.31    316.78         15.32x            3.84x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    140.81      7.45              1.00x                0.10x    0.36x cpu-single      ok
+cpu-tss-parallel          -         -         -     14.50     72.29              9.71x                1.00x    0.88x cpu-parallel    ok
+gpu-tss-naive          2.84      3.40      0.71      6.95    150.81             20.25x                2.09x    0.75x gpu-naive       ok
+gpu-tss-constant       2.82      3.00      0.72      6.54    160.21             21.51x                2.22x    0.71x gpu-constant    ok
+gpu-tss-pinned         2.72      3.40      0.64      6.76    155.07             20.82x                2.15x    0.74x gpu-pinned      ok
+gpu-tss-streams           -         -         -      3.49    300.62             40.37x                4.16x    0.95x gpu-streams     ok
+
+
+128 rules, 1048576 packets (41.5% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     86.91     12.07          1.00x            0.21x  ok
+cpu-parallel              -         -         -     18.66     56.21          4.66x            1.00x  ok
+gpu-naive              2.85      2.98      0.76      6.60    158.97         13.18x            2.83x  ok
+gpu-constant           2.84      2.20      0.74      5.79    181.19         15.02x            3.22x  ok
+gpu-pinned             2.72      2.98      0.64      6.34    165.26         13.70x            2.94x  ok
+gpu-streams               -         -         -      3.47    302.36         25.06x            5.38x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    147.21      7.12              1.00x                0.20x    0.59x cpu-single      ok
+cpu-tss-parallel          -         -         -     29.02     36.14              5.07x                1.00x    0.64x cpu-parallel    ok
+gpu-tss-naive          2.82      4.15      0.72      7.68    136.47             19.16x                3.78x    0.86x gpu-naive       ok
+gpu-tss-constant       2.82      3.75      0.72      7.29    143.93             20.21x                3.98x    0.79x gpu-constant    ok
+gpu-tss-pinned         2.72      4.15      0.64      7.50    139.72             19.61x                3.87x    0.85x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.23    247.83             34.79x                6.86x    0.82x gpu-streams     ok
+
+
+256 rules, 1048576 packets (53.3% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    115.12      9.11          1.00x            0.21x  ok
+cpu-parallel              -         -         -     23.64     44.36          4.87x            1.00x  ok
+gpu-naive              2.85      5.53      0.75      9.13    114.86         12.61x            2.59x  ok
+gpu-constant           2.84      4.35      0.74      7.94    132.10         14.50x            2.98x  ok
+gpu-pinned             2.72      5.53      0.64      8.89    117.92         12.95x            2.66x  ok
+gpu-streams               -         -         -      6.02    174.04         19.11x            3.92x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    174.35      6.01              1.00x                0.12x    0.66x cpu-single      ok
+cpu-tss-parallel          -         -         -     20.73     50.59              8.41x                1.00x    1.14x cpu-parallel    ok
+gpu-tss-naive          2.82      5.24      0.72      8.78    119.44             19.86x                2.36x    1.04x gpu-naive       ok
+gpu-tss-constant       2.82      4.78      0.72      8.32    126.06             20.96x                2.49x    0.95x gpu-constant    ok
+gpu-tss-pinned         2.71      5.24      0.64      8.59    122.07             20.30x                2.41x    1.04x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.27    199.12             33.11x                3.94x    1.14x gpu-streams     ok
+
+
+512 rules, 1048576 packets (58.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    258.21      4.06          1.00x            0.20x  ok
+cpu-parallel              -         -         -     50.99     20.56          5.06x            1.00x  ok
+gpu-naive              2.86     10.50      0.77     14.13     74.20         18.27x            3.61x  ok
+gpu-constant           2.84      8.60      0.74     12.18     86.07         21.19x            4.19x  ok
+gpu-pinned             2.72     10.50      0.64     13.87     75.62         18.62x            3.68x  ok
+gpu-streams               -         -         -     10.99     95.40         23.49x            4.64x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    188.09      5.57              1.00x                0.10x    1.37x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.97     55.27              9.91x                1.00x    2.69x cpu-parallel    ok
+gpu-tss-naive          2.81      5.55      0.72      9.08    115.51             20.72x                2.09x    1.56x gpu-naive       ok
+gpu-tss-constant       2.82      5.08      0.72      8.61    121.72             21.83x                2.20x    1.41x gpu-constant    ok
+gpu-tss-pinned         2.72      5.54      0.64      8.90    117.82             21.13x                2.13x    1.56x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.56    188.43             33.80x                3.41x    1.98x gpu-streams     ok
+
+
+1024 rules, 1048576 packets (68.4% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    344.54      3.04          1.00x            0.17x  ok
+cpu-parallel              -         -         -     58.99     17.78          5.84x            1.00x  ok
+gpu-naive              2.84     20.47      0.72     24.03     43.63         14.34x            2.45x  ok
+gpu-constant           2.82     17.01      0.71     20.55     51.03         16.77x            2.87x  ok
+gpu-pinned             2.72     20.46      0.64     23.82     44.02         14.46x            2.48x  ok
+gpu-streams               -         -         -     21.03     49.86         16.38x            2.80x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    211.37      4.96              1.00x                0.13x    1.63x cpu-single      ok
+cpu-tss-parallel          -         -         -     27.00     38.83              7.83x                1.00x    2.18x cpu-parallel    ok
+gpu-tss-naive          2.82      5.90      0.72      9.44    111.05             22.39x                2.86x    2.55x gpu-naive       ok
+gpu-tss-constant       2.83      5.45      0.72      8.99    116.68             23.52x                3.00x    2.29x gpu-constant    ok
+gpu-tss-pinned         2.72      5.89      0.64      9.25    113.31             22.84x                2.92x    2.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.92    177.15             35.71x                4.56x    3.55x gpu-streams     ok
+
+
+2048 rules, 1048576 packets (78.0% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    707.63      1.48          1.00x            0.13x  ok
+cpu-parallel              -         -         -     90.50     11.59          7.82x            1.00x  ok
+gpu-naive              2.84     39.78      0.73     43.35     24.19         16.32x            2.09x  ok
+gpu-constant           2.84     33.84      0.73     37.40     28.03         18.92x            2.42x  ok
+gpu-pinned             2.72     39.79      0.64     43.16     24.30         16.40x            2.10x  ok
+gpu-streams               -         -         -     40.39     25.96         17.52x            2.24x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    236.12      4.44              1.00x                0.09x    3.00x cpu-single      ok
+cpu-tss-parallel          -         -         -     21.57     48.62             10.95x                1.00x    4.20x cpu-parallel    ok
+gpu-tss-naive          2.83      6.20      0.71      9.74    107.67             24.24x                2.21x    4.45x gpu-naive       ok
+gpu-tss-constant       2.82      5.74      0.72      9.28    112.99             25.44x                2.32x    4.03x gpu-constant    ok
+gpu-tss-pinned         2.74      6.19      0.64      9.57    109.57             24.67x                2.25x    4.51x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.23    168.42             37.92x                3.46x    6.49x gpu-streams     ok
+
+
+4096 rules, 1048576 packets (85.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1187.91      0.88          1.00x            0.13x  ok
+cpu-parallel              -         -         -    153.78      6.82          7.72x            1.00x  ok
+gpu-naive              2.84     77.87      0.74     81.46     12.87         14.58x            1.89x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72     77.87      0.65     81.23     12.91         14.62x            1.89x  ok
+gpu-streams               -         -         -     78.44     13.37         15.14x            1.96x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    257.40      4.07              1.00x                0.15x    4.62x cpu-single      ok
+cpu-tss-parallel          -         -         -     38.48     27.25              6.69x                1.00x    4.00x cpu-parallel    ok
+gpu-tss-naive          2.82      6.49      0.72     10.03    104.57             25.67x                3.84x    8.12x gpu-naive       ok
+gpu-tss-constant       2.82      6.03      0.72      9.57    109.62             26.91x                4.02x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.47      0.64      9.83    106.68             26.19x                3.91x    8.26x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.51    161.13             39.55x                5.91x   12.05x gpu-streams     ok
+
+
+8192 rules, 1048576 packets (90.9% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1880.47      0.56          1.00x            0.13x  ok
+cpu-parallel              -         -         -    238.48      4.40          7.89x            1.00x  ok
+gpu-naive              2.84    151.68      0.72    155.23      6.76         12.11x            1.54x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.71    151.62      0.64    154.98      6.77         12.13x            1.54x  ok
+gpu-streams               -         -         -    152.27      6.89         12.35x            1.57x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    285.73      3.67              1.00x                0.13x    6.58x cpu-single      ok
+cpu-tss-parallel          -         -         -     37.60     27.89              7.60x                1.00x    6.34x cpu-parallel    ok
+gpu-tss-naive          2.82      6.62      0.72     10.15    103.27             28.14x                3.70x   15.29x gpu-naive       ok
+gpu-tss-constant       2.82      6.17      0.71      9.70    108.12             29.46x                3.88x        - gpu-constant    ok
+gpu-tss-pinned         2.71      6.60      0.64      9.95    105.34             28.71x                3.78x   15.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.63    158.15             43.10x                5.67x   22.97x gpu-streams     ok
+
+
+64 rules, 1048576 packets (23.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     51.64     20.30          1.00x            0.23x  ok
+cpu-parallel              -         -         -     12.06     86.97          4.28x            1.00x  ok
+gpu-naive              2.87      1.62      0.75      5.23    200.49          9.87x            2.31x  ok
+gpu-constant           2.84      1.07      0.74      4.66    225.02         11.08x            2.59x  ok
+gpu-pinned             2.72      1.61      0.64      4.98    210.60         10.37x            2.42x  ok
+gpu-streams               -         -         -      3.31    316.50         15.59x            3.64x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    156.18      6.71              1.00x                0.13x    0.33x cpu-single      ok
+cpu-tss-parallel          -         -         -     20.58     50.95              7.59x                1.00x    0.59x cpu-parallel    ok
+gpu-tss-naive          2.82      3.42      0.71      6.95    150.92             22.48x                2.96x    0.75x gpu-naive       ok
+gpu-tss-constant       2.82      3.00      0.72      6.54    160.38             23.89x                3.15x    0.71x gpu-constant    ok
+gpu-tss-pinned         2.71      3.41      0.64      6.76    155.05             23.09x                3.04x    0.74x gpu-pinned      ok
+gpu-tss-streams           -         -         -      3.49    300.26             44.72x                5.89x    0.95x gpu-streams     ok
+
+
+128 rules, 1048576 packets (41.5% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     66.51     15.77          1.00x            0.28x  ok
+cpu-parallel              -         -         -     18.31     57.26          3.63x            1.00x  ok
+gpu-naive              2.84      2.98      0.74      6.57    159.65         10.13x            2.79x  ok
+gpu-constant           2.84      2.20      0.74      5.78    181.35         11.50x            3.17x  ok
+gpu-pinned             2.72      2.98      0.65      6.35    165.15         10.48x            2.88x  ok
+gpu-streams               -         -         -      3.47    301.85         19.15x            5.27x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    142.51      7.36              1.00x                0.12x    0.47x cpu-single      ok
+cpu-tss-parallel          -         -         -     16.75     62.60              8.51x                1.00x    1.09x cpu-parallel    ok
+gpu-tss-naive          2.82      4.73      0.72      8.27    126.72             17.22x                2.02x    0.79x gpu-naive       ok
+gpu-tss-constant       2.83      4.28      0.71      7.82    134.00             18.21x                2.14x    0.74x gpu-constant    ok
+gpu-tss-pinned         2.72      4.73      0.65      8.09    129.58             17.61x                2.07x    0.78x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.40    238.37             32.40x                3.81x    0.79x gpu-streams     ok
+
+
+256 rules, 1048576 packets (53.3% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    150.53      6.97          1.00x            0.16x  ok
+cpu-parallel              -         -         -     24.11     43.49          6.24x            1.00x  ok
+gpu-naive              2.88      5.55      0.78      9.22    113.78         16.33x            2.62x  ok
+gpu-constant           2.84      4.36      0.75      7.95    131.88         18.93x            3.03x  ok
+gpu-pinned             2.72      5.54      0.65      8.90    117.76         16.91x            2.71x  ok
+gpu-streams               -         -         -      6.03    173.89         24.96x            4.00x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    173.85      6.03              1.00x                0.11x    0.87x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.57     56.45              9.36x                1.00x    1.30x cpu-parallel    ok
+gpu-tss-naive          2.83      5.25      0.71      8.79    119.29             19.78x                2.11x    1.05x gpu-naive       ok
+gpu-tss-constant       2.82      4.78      0.72      8.32    125.99             20.89x                2.23x    0.96x gpu-constant    ok
+gpu-tss-pinned         2.72      5.25      0.64      8.60    121.87             20.21x                2.16x    1.03x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.27    199.02             33.00x                3.53x    1.14x gpu-streams     ok
+
+
+512 rules, 1048576 packets (58.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    257.14      4.08          1.00x            0.17x  ok
+cpu-parallel              -         -         -     42.58     24.62          6.04x            1.00x  ok
+gpu-naive              2.86     10.51      0.75     14.13     74.22         18.20x            3.01x  ok
+gpu-constant           2.85      8.62      0.74     12.21     85.89         21.06x            3.49x  ok
+gpu-pinned             2.72     10.51      0.64     13.87     75.59         18.54x            3.07x  ok
+gpu-streams               -         -         -     11.01     95.26         23.36x            3.87x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    187.70      5.59              1.00x                0.10x    1.37x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.89     55.51              9.94x                1.00x    2.25x cpu-parallel    ok
+gpu-tss-naive          2.82      5.55      0.72      9.09    115.35             20.65x                2.08x    1.55x gpu-naive       ok
+gpu-tss-constant       2.82      5.09      0.72      8.63    121.54             21.76x                2.19x    1.42x gpu-constant    ok
+gpu-tss-pinned         2.72      5.54      0.64      8.90    117.83             21.09x                2.12x    1.56x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.57    188.15             33.68x                3.39x    1.98x gpu-streams     ok
+
+
+1024 rules, 1048576 packets (68.4% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    346.98      3.02          1.00x            0.17x  ok
+cpu-parallel              -         -         -     57.84     18.13          6.00x            1.00x  ok
+gpu-naive              2.86     20.48      0.75     24.09     43.53         14.40x            2.40x  ok
+gpu-constant           2.85     17.02      0.74     20.62     50.86         16.83x            2.81x  ok
+gpu-pinned             2.72     20.47      0.65     23.84     43.99         14.56x            2.43x  ok
+gpu-streams               -         -         -     21.03     49.87         16.50x            2.75x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    211.91      4.95              1.00x                0.13x    1.64x cpu-single      ok
+cpu-tss-parallel          -         -         -     26.94     38.93              7.87x                1.00x    2.15x cpu-parallel    ok
+gpu-tss-naive          2.82      5.90      0.72      9.44    111.06             22.44x                2.85x    2.55x gpu-naive       ok
+gpu-tss-constant       2.82      5.45      0.72      8.99    116.65             23.57x                3.00x    2.29x gpu-constant    ok
+gpu-tss-pinned         2.72      5.90      0.64      9.25    113.31             22.90x                2.91x    2.58x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.93    176.83             35.74x                4.54x    3.55x gpu-streams     ok
+
+
+2048 rules, 1048576 packets (78.0% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    708.31      1.48          1.00x            0.13x  ok
+cpu-parallel              -         -         -     90.75     11.55          7.80x            1.00x  ok
+gpu-naive              2.84     39.84      0.74     43.42     24.15         16.31x            2.09x  ok
+gpu-constant           2.85     33.92      0.74     37.51     27.95         18.88x            2.42x  ok
+gpu-pinned             2.72     39.81      0.65     43.18     24.29         16.41x            2.10x  ok
+gpu-streams               -         -         -     40.42     25.94         17.52x            2.25x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    237.47      4.42              1.00x                0.17x    2.98x cpu-single      ok
+cpu-tss-parallel          -         -         -     39.71     26.41              5.98x                1.00x    2.29x cpu-parallel    ok
+gpu-tss-naive          2.82      6.21      0.72      9.74    107.62             24.37x                4.08x    4.46x gpu-naive       ok
+gpu-tss-constant       2.82      5.76      0.72      9.30    112.77             25.54x                4.27x    4.03x gpu-constant    ok
+gpu-tss-pinned         2.72      6.20      0.64      9.56    109.72             24.85x                4.15x    4.52x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.23    168.26             38.10x                6.37x    6.49x gpu-streams     ok
+
+
+4096 rules, 1048576 packets (85.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1184.39      0.89          1.00x            0.12x  ok
+cpu-parallel              -         -         -    144.08      7.28          8.22x            1.00x  ok
+gpu-naive              2.84     77.96      0.74     81.54     12.86         14.53x            1.77x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72     77.94      0.64     81.30     12.90         14.57x            1.77x  ok
+gpu-streams               -         -         -     78.56     13.35         15.08x            1.83x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    255.36      4.11              1.00x                0.09x    4.64x cpu-single      ok
+cpu-tss-parallel          -         -         -     23.65     44.33             10.80x                1.00x    6.09x cpu-parallel    ok
+gpu-tss-naive          2.82      6.48      0.71     10.01    104.72             25.50x                2.36x    8.14x gpu-naive       ok
+gpu-tss-constant       2.82      6.04      0.72      9.58    109.50             26.67x                2.47x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.47      0.64      9.83    106.65             25.97x                2.41x    8.27x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.51    161.05             39.22x                3.63x   12.07x gpu-streams     ok
+
+
+8192 rules, 1048576 packets (90.9% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1977.52      0.53          1.00x            0.11x  ok
+cpu-parallel              -         -         -    226.88      4.62          8.72x            1.00x  ok
+gpu-naive              2.92    151.66      0.72    155.30      6.75         12.73x            1.46x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72    151.70      0.64    155.06      6.76         12.75x            1.46x  ok
+gpu-streams               -         -         -    152.52      6.88         12.97x            1.49x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    287.47      3.65              1.00x                0.14x    6.88x cpu-single      ok
+cpu-tss-parallel          -         -         -     41.59     25.22              6.91x                1.00x    5.46x cpu-parallel    ok
+gpu-tss-naive          2.82      6.61      0.72     10.15    103.33             28.33x                4.10x   15.30x gpu-naive       ok
+gpu-tss-constant       2.83      6.16      0.72      9.71    108.01             29.61x                4.28x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.61      0.64      9.97    105.14             28.83x                4.17x   15.55x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.65    157.70             43.23x                6.25x   22.94x gpu-streams     ok
+
+
+64 rules, 1048576 packets (23.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     50.57     20.73          1.00x            0.23x  ok
+cpu-parallel              -         -         -     11.41     91.90          4.43x            1.00x  ok
+gpu-naive              2.89      1.62      0.78      5.30    197.92          9.55x            2.15x  ok
+gpu-constant           2.84      1.07      0.75      4.67    224.68         10.84x            2.44x  ok
+gpu-pinned             2.72      1.62      0.64      4.98    210.69         10.16x            2.29x  ok
+gpu-streams               -         -         -      3.30    317.46         15.31x            3.45x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    151.09      6.94              1.00x                0.18x    0.33x cpu-single      ok
+cpu-tss-parallel          -         -         -     26.55     39.49              5.69x                1.00x    0.43x cpu-parallel    ok
+gpu-tss-naive          2.83      4.44      0.72      7.99    131.24             18.91x                3.32x    0.66x gpu-naive       ok
+gpu-tss-constant       2.82      3.91      0.71      7.44    140.85             20.29x                3.57x    0.63x gpu-constant    ok
+gpu-tss-pinned         2.72      4.43      0.64      7.79    134.55             19.39x                3.41x    0.64x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.34    241.33             34.77x                6.11x    0.76x gpu-streams     ok
+
+
+128 rules, 1048576 packets (41.5% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     86.85     12.07          1.00x            0.21x  ok
+cpu-parallel              -         -         -     18.25     57.44          4.76x            1.00x  ok
+gpu-naive              2.90      2.99      0.78      6.67    157.16         13.02x            2.74x  ok
+gpu-constant           2.86      2.20      0.74      5.80    180.83         14.98x            3.15x  ok
+gpu-pinned             2.72      2.99      0.64      6.35    165.15         13.68x            2.88x  ok
+gpu-streams               -         -         -      3.48    301.21         24.95x            5.24x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    153.89      6.81              1.00x                0.16x    0.56x cpu-single      ok
+cpu-tss-parallel          -         -         -     24.90     42.11              6.18x                1.00x    0.73x cpu-parallel    ok
+gpu-tss-naive          2.83      5.28      0.72      8.82    118.83             17.44x                2.82x    0.76x gpu-naive       ok
+gpu-tss-constant       2.82      4.77      0.72      8.31    126.20             18.52x                3.00x    0.70x gpu-constant    ok
+gpu-tss-pinned         2.72      5.27      0.64      8.63    121.53             17.84x                2.89x    0.74x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.78    219.47             32.21x                5.21x    0.73x gpu-streams     ok
+
+
+256 rules, 1048576 packets (53.3% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    150.56      6.96          1.00x            0.28x  ok
+cpu-parallel              -         -         -     42.01     24.96          3.58x            1.00x  ok
+gpu-naive              2.83      5.53      0.72      9.08    115.43         16.57x            4.62x  ok
+gpu-constant           2.82      4.37      0.72      7.91    132.53         19.03x            5.31x  ok
+gpu-pinned             2.72      5.54      0.64      8.89    117.90         16.93x            4.72x  ok
+gpu-streams               -         -         -      6.02    174.10         25.00x            6.97x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    174.20      6.02              1.00x                0.11x    0.86x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.55     56.52              9.39x                1.00x    2.26x cpu-parallel    ok
+gpu-tss-naive          2.82      5.25      0.72      8.78    119.36             19.83x                2.11x    1.03x gpu-naive       ok
+gpu-tss-constant       2.82      4.79      0.72      8.33    125.86             20.91x                2.23x    0.95x gpu-constant    ok
+gpu-tss-pinned         2.72      5.26      0.64      8.61    121.77             20.23x                2.15x    1.03x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.26    199.24             33.10x                3.52x    1.14x gpu-streams     ok
+
+
+512 rules, 1048576 packets (58.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    230.93      4.54          1.00x            0.20x  ok
+cpu-parallel              -         -         -     45.18     23.21          5.11x            1.00x  ok
+gpu-naive              2.89     10.53      0.78     14.21     73.82         16.26x            3.18x  ok
+gpu-constant           2.84      8.63      0.74     12.21     85.87         18.91x            3.70x  ok
+gpu-pinned             2.72     10.52      0.64     13.88     75.56         16.64x            3.26x  ok
+gpu-streams               -         -         -     11.01     95.26         20.98x            4.10x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    188.17      5.57              1.00x                0.16x    1.23x cpu-single      ok
+cpu-tss-parallel          -         -         -     29.44     35.62              6.39x                1.00x    1.53x cpu-parallel    ok
+gpu-tss-naive          2.82      5.54      0.71      9.07    115.55             20.74x                3.24x    1.57x gpu-naive       ok
+gpu-tss-constant       2.82      5.09      0.72      8.62    121.63             21.83x                3.41x    1.42x gpu-constant    ok
+gpu-tss-pinned         2.71      5.55      0.64      8.90    117.78             21.14x                3.31x    1.56x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.58    188.05             33.75x                5.28x    1.97x gpu-streams     ok
+
+
+1024 rules, 1048576 packets (68.4% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    342.85      3.06          1.00x            0.17x  ok
+cpu-parallel              -         -         -     58.00     18.08          5.91x            1.00x  ok
+gpu-naive              2.85     20.50      0.74     24.09     43.53         14.23x            2.41x  ok
+gpu-constant           2.85     17.03      0.74     20.62     50.85         16.63x            2.81x  ok
+gpu-pinned             2.72     20.48      0.64     23.84     43.98         14.38x            2.43x  ok
+gpu-streams               -         -         -     21.04     49.84         16.30x            2.76x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    212.02      4.95              1.00x                0.17x    1.62x cpu-single      ok
+cpu-tss-parallel          -         -         -     36.85     28.45              5.75x                1.00x    1.57x cpu-parallel    ok
+gpu-tss-naive          2.82      5.90      0.72      9.44    111.09             22.46x                3.90x    2.55x gpu-naive       ok
+gpu-tss-constant       2.82      5.45      0.72      8.99    116.61             23.58x                4.10x    2.29x gpu-constant    ok
+gpu-tss-pinned         2.71      5.90      0.65      9.26    113.24             22.90x                3.98x    2.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.93    176.83             35.75x                6.22x    3.55x gpu-streams     ok
+
+
+2048 rules, 1048576 packets (78.0% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    708.41      1.48          1.00x            0.13x  ok
+cpu-parallel              -         -         -     94.72     11.07          7.48x            1.00x  ok
+gpu-naive              2.83     39.84      0.71     43.38     24.17         16.33x            2.18x  ok
+gpu-constant           2.82     33.96      0.71     37.49     27.97         18.90x            2.53x  ok
+gpu-pinned             2.72     39.84      0.64     43.19     24.28         16.40x            2.19x  ok
+gpu-streams               -         -         -     40.42     25.94         17.53x            2.34x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    238.17      4.40              1.00x                0.09x    2.97x cpu-single      ok
+cpu-tss-parallel          -         -         -     21.56     48.63             11.05x                1.00x    4.39x cpu-parallel    ok
+gpu-tss-naive          2.82      6.20      0.72      9.74    107.69             24.46x                2.21x    4.46x gpu-naive       ok
+gpu-tss-constant       2.82      5.75      0.72      9.28    112.95             25.65x                2.32x    4.04x gpu-constant    ok
+gpu-tss-pinned         2.71      6.20      0.64      9.56    109.74             24.93x                2.26x    4.52x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.25    167.85             38.13x                3.45x    6.47x gpu-streams     ok
+
+
+4096 rules, 1048576 packets (85.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1239.24      0.85          1.00x            0.12x  ok
+cpu-parallel              -         -         -    153.83      6.82          8.06x            1.00x  ok
+gpu-naive              2.85     77.96      0.74     81.55     12.86         15.20x            1.89x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72     77.93      0.65     81.29     12.90         15.24x            1.89x  ok
+gpu-streams               -         -         -     78.52     13.35         15.78x            1.96x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    226.12      4.64              1.00x                0.10x    5.48x cpu-single      ok
+cpu-tss-parallel          -         -         -     23.63     44.37              9.57x                1.00x    6.51x cpu-parallel    ok
+gpu-tss-naive          2.83      6.47      0.72     10.02    104.62             22.56x                2.36x    8.14x gpu-naive       ok
+gpu-tss-constant       2.82      6.03      0.72      9.57    109.59             23.63x                2.47x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.48      0.64      9.83    106.66             23.00x                2.40x    8.27x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.52    160.88             34.69x                3.63x   12.05x gpu-streams     ok
+
+
+8192 rules, 1048576 packets (90.9% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1875.24      0.56          1.00x            0.13x  ok
+cpu-parallel              -         -         -    237.93      4.41          7.88x            1.00x  ok
+gpu-naive              2.96    151.91      0.75    155.62      6.74         12.05x            1.53x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.71    151.96      0.64    155.31      6.75         12.07x            1.53x  ok
+gpu-streams               -         -         -    152.63      6.87         12.29x            1.56x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    285.57      3.67              1.00x                0.14x    6.57x cpu-single      ok
+cpu-tss-parallel          -         -         -     39.54     26.52              7.22x                1.00x    6.02x cpu-parallel    ok
+gpu-tss-naive          2.82      6.61      0.72     10.15    103.33             28.14x                3.90x   15.33x gpu-naive       ok
+gpu-tss-constant       2.82      6.16      0.71      9.70    108.12             29.45x                4.08x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.61      0.65      9.97    105.15             28.64x                3.97x   15.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.65    157.68             42.94x                5.95x   22.95x gpu-streams     ok
+
+
+64 rules, 1048576 packets (23.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     51.60     20.32          1.00x            0.24x  ok
+cpu-parallel              -         -         -     12.42     84.45          4.16x            1.00x  ok
+gpu-naive              2.87      2.02      0.75      5.64    185.89          9.15x            2.20x  ok
+gpu-constant           2.87      1.33      0.75      4.95    211.74         10.42x            2.51x  ok
+gpu-pinned             2.72      2.01      0.64      5.38    194.83          9.59x            2.31x  ok
+gpu-streams               -         -         -      3.37    310.89         15.30x            3.68x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    153.18      6.85              1.00x                0.16x    0.34x cpu-single      ok
+cpu-tss-parallel          -         -         -     25.04     41.88              6.12x                1.00x    0.50x cpu-parallel    ok
+gpu-tss-naive          2.83      4.88      0.72      8.43    124.35             18.17x                2.97x    0.67x gpu-naive       ok
+gpu-tss-constant       2.83      4.29      0.73      7.84    133.68             19.53x                3.19x    0.63x gpu-constant    ok
+gpu-tss-pinned         2.72      4.88      0.64      8.24    127.29             18.59x                3.04x    0.65x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.76    220.33             32.19x                5.26x    0.71x gpu-streams     ok
+
+
+128 rules, 1048576 packets (41.5% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     97.12     10.80          1.00x            0.13x  ok
+cpu-parallel              -         -         -     12.75     82.22          7.62x            1.00x  ok
+gpu-naive              2.92      3.00      0.81      6.72    155.95         14.44x            1.90x  ok
+gpu-constant           2.84      2.21      0.74      5.79    181.10         16.77x            2.20x  ok
+gpu-pinned             2.72      2.99      0.65      6.35    165.08         15.29x            2.01x  ok
+gpu-streams               -         -         -      3.48    301.57         27.93x            3.67x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    148.02      7.08              1.00x                0.20x    0.66x cpu-single      ok
+cpu-tss-parallel          -         -         -     29.23     35.87              5.06x                1.00x    0.44x cpu-parallel    ok
+gpu-tss-naive          2.83      5.19      0.72      8.74    120.00             16.94x                3.35x    0.77x gpu-naive       ok
+gpu-tss-constant       2.82      4.69      0.72      8.23    127.35             17.98x                3.55x    0.70x gpu-constant    ok
+gpu-tss-pinned         2.74      4.79      0.64      8.17    128.31             18.11x                3.58x    0.78x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.68    224.25             31.65x                6.25x    0.74x gpu-streams     ok
+
+
+256 rules, 1048576 packets (53.3% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    150.29      6.98          1.00x            0.16x  ok
+cpu-parallel              -         -         -     24.38     43.02          6.17x            1.00x  ok
+gpu-naive              2.85      5.55      0.74      9.14    114.77         16.45x            2.67x  ok
+gpu-constant           2.85      4.37      0.74      7.96    131.67         18.87x            3.06x  ok
+gpu-pinned             2.72      5.54      0.64      8.91    117.71         16.87x            2.74x  ok
+gpu-streams               -         -         -      6.04    173.66         24.89x            4.04x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    174.39      6.01              1.00x                0.20x    0.86x cpu-single      ok
+cpu-tss-parallel          -         -         -     34.76     30.16              5.02x                1.00x    0.70x cpu-parallel    ok
+gpu-tss-naive          2.83      5.24      0.71      8.79    119.29             19.84x                3.95x    1.04x gpu-naive       ok
+gpu-tss-constant       2.82      4.79      0.72      8.34    125.79             20.92x                4.17x    0.96x gpu-constant    ok
+gpu-tss-pinned         2.72      5.25      0.64      8.61    121.83             20.26x                4.04x    1.03x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.28    198.59             33.03x                6.58x    1.14x gpu-streams     ok
+
+
+512 rules, 1048576 packets (58.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    197.31      5.31          1.00x            0.16x  ok
+cpu-parallel              -         -         -     32.27     32.49          6.11x            1.00x  ok
+gpu-naive              2.82     10.52      0.71     14.05     74.61         14.04x            2.30x  ok
+gpu-constant           2.82      8.63      0.72     12.17     86.14         16.21x            2.65x  ok
+gpu-pinned             2.71     10.52      0.64     13.86     75.63         14.23x            2.33x  ok
+gpu-streams               -         -         -     11.01     95.25         17.92x            2.93x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    186.97      5.61              1.00x                0.10x    1.06x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.88     55.53              9.90x                1.00x    1.71x cpu-parallel    ok
+gpu-tss-naive          2.82      5.54      0.72      9.08    115.48             20.59x                2.08x    1.55x gpu-naive       ok
+gpu-tss-constant       2.81      5.10      0.72      8.64    121.36             21.64x                2.19x    1.41x gpu-constant    ok
+gpu-tss-pinned         2.71      5.54      0.64      8.90    117.86             21.02x                2.12x    1.56x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.55    189.07             33.71x                3.40x    1.99x gpu-streams     ok
+
+
+1024 rules, 1048576 packets (68.4% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    342.32      3.06          1.00x            0.15x  ok
+cpu-parallel              -         -         -     51.47     20.37          6.65x            1.00x  ok
+gpu-naive              2.82     20.50      0.72     24.04     43.61         14.24x            2.14x  ok
+gpu-constant           2.82     17.07      0.72     20.61     50.88         16.61x            2.50x  ok
+gpu-pinned             2.72     20.49      0.64     23.85     43.97         14.35x            2.16x  ok
+gpu-streams               -         -         -     21.05     49.82         16.26x            2.45x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    211.05      4.97              1.00x                0.10x    1.62x cpu-single      ok
+cpu-tss-parallel          -         -         -     20.05     52.29             10.52x                1.00x    2.57x cpu-parallel    ok
+gpu-tss-naive          2.82      5.91      0.72      9.45    110.97             22.34x                2.12x    2.54x gpu-naive       ok
+gpu-tss-constant       2.82      5.46      0.72      9.00    116.56             23.46x                2.23x    2.29x gpu-constant    ok
+gpu-tss-pinned         2.71      5.92      0.64      9.27    113.07             22.76x                2.16x    2.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.94    176.62             35.55x                3.38x    3.55x gpu-streams     ok
+
+
+2048 rules, 1048576 packets (78.0% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    770.71      1.36          1.00x            0.12x  ok
+cpu-parallel              -         -         -     94.57     11.09          8.15x            1.00x  ok
+gpu-naive              2.87     39.87      0.73     43.47     24.12         17.73x            2.18x  ok
+gpu-constant           2.82     34.02      0.71     37.56     27.92         20.52x            2.52x  ok
+gpu-pinned             2.71     39.82      0.64     43.17     24.29         17.85x            2.19x  ok
+gpu-streams               -         -         -     40.43     25.94         19.06x            2.34x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    237.43      4.42              1.00x                0.09x    3.25x cpu-single      ok
+cpu-tss-parallel          -         -         -     21.59     48.56             11.00x                1.00x    4.38x cpu-parallel    ok
+gpu-tss-naive          2.81      6.22      0.72      9.75    107.51             24.34x                2.21x    4.46x gpu-naive       ok
+gpu-tss-constant       2.82      5.75      0.72      9.29    112.91             25.57x                2.33x    4.04x gpu-constant    ok
+gpu-tss-pinned         2.71      6.20      0.64      9.55    109.78             24.86x                2.26x    4.52x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.24    168.04             38.05x                3.46x    6.48x gpu-streams     ok
+
+
+4096 rules, 1048576 packets (85.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1322.44      0.79          1.00x            0.12x  ok
+cpu-parallel              -         -         -    154.03      6.81          8.59x            1.00x  ok
+gpu-naive              2.85     97.45      0.74    101.05     10.38         13.09x            1.52x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.98     77.93      0.65     81.56     12.86         16.22x            1.89x  ok
+gpu-streams               -         -         -     78.60     13.34         16.82x            1.96x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    254.27      4.12              1.00x                0.09x    5.20x cpu-single      ok
+cpu-tss-parallel          -         -         -     23.48     44.66             10.83x                1.00x    6.56x cpu-parallel    ok
+gpu-tss-naive          2.82      6.49      0.71     10.02    104.64             25.37x                2.34x   10.08x gpu-naive       ok
+gpu-tss-constant       2.83      6.02      0.72      9.57    109.59             26.58x                2.45x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.48      0.64      9.84    106.61             25.85x                2.39x    8.29x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.52    160.82             39.00x                3.60x   12.06x gpu-streams     ok
+
+
+8192 rules, 1048576 packets (90.9% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1833.68      0.57          1.00x            0.13x  ok
+cpu-parallel              -         -         -    234.20      4.48          7.83x            1.00x  ok
+gpu-naive              2.85    151.86      0.72    155.43      6.75         11.80x            1.51x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72    151.92      0.64    155.29      6.75         11.81x            1.51x  ok
+gpu-streams               -         -         -    152.63      6.87         12.01x            1.53x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    284.51      3.69              1.00x                0.09x    6.45x cpu-single      ok
+cpu-tss-parallel          -         -         -     26.05     40.26             10.92x                1.00x    8.99x cpu-parallel    ok
+gpu-tss-naive          2.83      6.61      0.72     10.16    103.23             28.01x                2.56x   15.30x gpu-naive       ok
+gpu-tss-constant       2.82      6.17      0.72      9.71    108.00             29.30x                2.68x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.62      0.64      9.97    105.15             28.53x                2.61x   15.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.65    157.58             42.76x                3.91x   22.94x gpu-streams     ok
+
+
+64 rules, 1048576 packets (23.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     53.11     19.74          1.00x            0.24x  ok
+cpu-parallel              -         -         -     12.51     83.83          4.25x            1.00x  ok
+gpu-naive              2.85      1.62      0.75      5.22    200.80         10.17x            2.40x  ok
+gpu-constant           2.85      1.07      0.75      4.67    224.77         11.39x            2.68x  ok
+gpu-pinned             2.72      1.62      0.65      4.98    210.56         10.67x            2.51x  ok
+gpu-streams               -         -         -      3.31    316.69         16.04x            3.78x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    158.53      6.61              1.00x                0.13x    0.34x cpu-single      ok
+cpu-tss-parallel          -         -         -     20.63     50.84              7.69x                1.00x    0.61x cpu-parallel    ok
+gpu-tss-naive          2.83      4.75      0.72      8.31    126.23             19.08x                2.48x    0.63x gpu-naive       ok
+gpu-tss-constant       2.83      4.18      0.72      7.74    135.56             20.50x                2.67x    0.60x gpu-constant    ok
+gpu-tss-pinned         2.72      4.75      0.65      8.12    129.18             19.53x                2.54x    0.61x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.65    225.65             34.12x                4.44x    0.71x gpu-streams     ok
+
+
+128 rules, 1048576 packets (41.5% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -     86.85     12.07          1.00x            0.18x  ok
+cpu-parallel              -         -         -     15.65     67.00          5.55x            1.00x  ok
+gpu-naive              2.87      2.99      0.77      6.63    158.25         13.11x            2.36x  ok
+gpu-constant           2.85      2.21      0.74      5.80    180.73         14.97x            2.70x  ok
+gpu-pinned             2.72      2.99      0.64      6.34    165.34         13.70x            2.47x  ok
+gpu-streams               -         -         -      3.48    301.74         24.99x            4.50x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    156.43      6.70              1.00x                0.14x    0.56x cpu-single      ok
+cpu-tss-parallel          -         -         -     22.61     46.38              6.92x                1.00x    0.69x cpu-parallel    ok
+gpu-tss-naive          2.82      4.67      0.72      8.21    127.77             19.06x                2.75x    0.81x gpu-naive       ok
+gpu-tss-constant       2.82      4.21      0.71      7.75    135.32             20.19x                2.92x    0.75x gpu-constant    ok
+gpu-tss-pinned         2.72      4.65      0.64      8.01    130.89             19.53x                2.82x    0.79x gpu-pinned      ok
+gpu-tss-streams           -         -         -      4.39    238.85             35.63x                5.15x    0.79x gpu-streams     ok
+
+
+256 rules, 1048576 packets (53.3% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    150.24      6.98          1.00x            0.27x  ok
+cpu-parallel              -         -         -     39.82     26.33          3.77x            1.00x  ok
+gpu-naive              2.85      5.54      0.74      9.13    114.86         16.46x            4.36x  ok
+gpu-constant           2.84      4.38      0.74      7.95    131.83         18.89x            5.01x  ok
+gpu-pinned             2.72      5.54      0.64      8.91    117.73         16.87x            4.47x  ok
+gpu-streams               -         -         -      6.03    173.98         24.93x            6.61x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    174.11      6.02              1.00x                0.11x    0.86x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.74     55.95              9.29x                1.00x    2.12x cpu-parallel    ok
+gpu-tss-naive          2.83      5.25      0.72      8.79    119.25             19.80x                2.13x    1.04x gpu-naive       ok
+gpu-tss-constant       2.82      4.80      0.71      8.33    125.85             20.90x                2.25x    0.95x gpu-constant    ok
+gpu-tss-pinned         2.72      5.26      0.64      8.61    121.78             20.22x                2.18x    1.03x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.28    198.67             32.99x                3.55x    1.14x gpu-streams     ok
+
+
+512 rules, 1048576 packets (58.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    197.73      5.30          1.00x            0.20x  ok
+cpu-parallel              -         -         -     40.31     26.02          4.91x            1.00x  ok
+gpu-naive              2.86     10.52      0.75     14.14     74.18         13.99x            2.85x  ok
+gpu-constant           2.84      8.64      0.74     12.22     85.81         16.18x            3.30x  ok
+gpu-pinned             2.72     10.52      0.64     13.89     75.51         14.24x            2.90x  ok
+gpu-streams               -         -         -     11.02     95.19         17.95x            3.66x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    188.61      5.56              1.00x                0.10x    1.05x cpu-single      ok
+cpu-tss-parallel          -         -         -     18.91     55.44              9.97x                1.00x    2.13x cpu-parallel    ok
+gpu-tss-naive          2.82      5.55      0.72      9.09    115.36             20.75x                2.08x    1.56x gpu-naive       ok
+gpu-tss-constant       2.82      5.10      0.71      8.64    121.43             21.84x                2.19x    1.42x gpu-constant    ok
+gpu-tss-pinned         2.72      5.55      0.64      8.91    117.69             21.17x                2.12x    1.56x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.58    187.95             33.81x                3.39x    1.97x gpu-streams     ok
+
+
+1024 rules, 1048576 packets (68.4% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    435.97      2.41          1.00x            0.13x  ok
+cpu-parallel              -         -         -     58.50     17.92          7.45x            1.00x  ok
+gpu-naive              2.85     20.51      0.74     24.11     43.50         18.08x            2.43x  ok
+gpu-constant           2.85     17.07      0.74     20.66     50.74         21.10x            2.83x  ok
+gpu-pinned             2.72     20.50      0.65     23.86     43.94         18.27x            2.45x  ok
+gpu-streams               -         -         -     21.02     49.88         20.74x            2.78x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    211.80      4.95              1.00x                0.18x    2.06x cpu-single      ok
+cpu-tss-parallel          -         -         -     37.64     27.86              5.63x                1.00x    1.55x cpu-parallel    ok
+gpu-tss-naive          2.81      5.91      0.72      9.45    111.01             22.42x                3.98x    2.55x gpu-naive       ok
+gpu-tss-constant       2.81      5.45      0.72      8.99    116.69             23.57x                4.19x    2.30x gpu-constant    ok
+gpu-tss-pinned         2.71      5.91      0.64      9.26    113.25             22.87x                4.06x    2.58x gpu-pinned      ok
+gpu-tss-streams           -         -         -      5.94    176.62             35.67x                6.34x    3.54x gpu-streams     ok
+
+
+2048 rules, 1048576 packets (78.0% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -    743.41      1.41          1.00x            0.11x  ok
+cpu-parallel              -         -         -     84.86     12.36          8.76x            1.00x  ok
+gpu-naive              2.85     39.88      0.74     43.46     24.13         17.11x            1.95x  ok
+gpu-constant           2.86     34.02      0.76     37.64     27.86         19.75x            2.25x  ok
+gpu-pinned             2.72     39.87      0.64     43.23     24.26         17.20x            1.96x  ok
+gpu-streams               -         -         -     40.41     25.95         18.40x            2.10x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    236.53      4.43              1.00x                0.09x    3.14x cpu-single      ok
+cpu-tss-parallel          -         -         -     21.52     48.73             10.99x                1.00x    3.94x cpu-parallel    ok
+gpu-tss-naive          2.83      6.20      0.71      9.74    107.62             24.28x                2.21x    4.46x gpu-naive       ok
+gpu-tss-constant       2.83      5.75      0.73      9.31    112.60             25.40x                2.31x    4.04x gpu-constant    ok
+gpu-tss-pinned         2.72      6.21      0.64      9.57    109.58             24.72x                2.25x    4.52x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.24    167.96             37.89x                3.45x    6.47x gpu-streams     ok
+
+
+4096 rules, 1048576 packets (85.6% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1192.10      0.88          1.00x            0.13x  ok
+cpu-parallel              -         -         -    153.55      6.83          7.76x            1.00x  ok
+gpu-naive              2.85     77.99      0.74     81.57     12.85         14.61x            1.88x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72     77.95      0.64     81.31     12.90         14.66x            1.89x  ok
+gpu-streams               -         -         -     78.53     13.35         15.18x            1.96x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    255.20      4.11              1.00x                0.09x    4.67x cpu-single      ok
+cpu-tss-parallel          -         -         -     23.83     44.01             10.71x                1.00x    6.44x cpu-parallel    ok
+gpu-tss-naive          2.81      6.48      0.71     10.01    104.73             25.49x                2.38x    8.15x gpu-naive       ok
+gpu-tss-constant       2.82      6.03      0.71      9.56    109.64             26.68x                2.49x        - gpu-constant    ok
+gpu-tss-pinned         2.71      6.48      0.64      9.83    106.64             25.95x                2.42x    8.27x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.52    160.85             39.15x                3.65x   12.05x gpu-streams     ok
+
+
+8192 rules, 1048576 packets (90.9% match a rule), 256 threads per block
+Times in ms, median of 5 runs
+
+LINEAR SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-single  vs cpu-parallel  check
+cpu-single                -         -         -   1889.32      0.56          1.00x            0.13x  ok
+cpu-parallel              -         -         -    238.51      4.40          7.92x            1.00x  ok
+gpu-naive              2.85    151.95      0.74    155.54      6.74         12.15x            1.53x  ok
+gpu-constant      not available for this input
+gpu-pinned             2.72    152.03      0.65    155.39      6.75         12.16x            1.53x  ok
+gpu-streams               -         -         -    152.63      6.87         12.38x            1.56x  ok
+
+TUPLE SPACE SEARCH
+version             copy in    kernel  copy out     total    Mpkt/s  vs cpu-tss-single  vs cpu-tss-parallel  vs linear search        check
+cpu-tss-single            -         -         -    288.47      3.63              1.00x                0.09x    6.55x cpu-single      ok
+cpu-tss-parallel          -         -         -     25.97     40.37             11.11x                1.00x    9.18x cpu-parallel    ok
+gpu-tss-naive          2.82      6.62      0.72     10.16    103.23             28.40x                2.56x   15.31x gpu-naive       ok
+gpu-tss-constant       2.82      6.19      0.71      9.72    107.92             29.69x                2.67x        - gpu-constant    ok
+gpu-tss-pinned         2.72      6.62      0.64      9.98    105.07             28.90x                2.60x   15.57x gpu-pinned      ok
+gpu-tss-streams           -         -         -      6.65    157.68             43.38x                3.91x   22.95x gpu-streams     ok
+
