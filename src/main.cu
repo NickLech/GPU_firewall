@@ -1,4 +1,4 @@
-// Flow: load the data, run and check every version, print a table.
+// Flow: load the data, run and check every version, print a table per algorithm.
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
@@ -46,31 +46,45 @@ static void printTime(double ms) {
     else        printf(" %9s", "-");
 }
 
-// Speedup over another version, or "-" if there is nothing to compare with.
-static void printSpeedup(const Times *other, const Times &t, int width) {
-    if (other && other->total > 0) printf(" %*.2fx", width - 1, other->total / t.total);
-    else                           printf(" %*s", width, "-");
+// Speedup over another version, or "-" if that one has no time.
+static void printSpeedup(const Times &other, const Times &t, int width) {
+    if (other.total > 0) printf(" %*.2fx", width - 1, other.total / t.total);
+    else                 printf(" %*s", width, "-");
 }
 
-static void printRow(int v, const Times *times, int nPackets, bool ok) {
-    const Times &t = times[v];
-    printf("%-17s", versions[v].name);
-    if (t.total == 0) { printf(" not available for this input\n"); return; }
-    printTime(t.copyIn);
-    printTime(t.kernel);
-    printTime(t.copyOut);
-    printTime(t.total);
-    printf(" %9.2f", nPackets / t.total / 1e3);
+// Print the versions from first to last - 1, which all use the same algorithm.
+// The first two are its CPU versions: the speedups in the table refer to them.
+static void printTable(const char *title, int first, int last, const Times *times,
+                       const bool *ok, int nPackets) {
+    const char *single = versions[first].name, *parallel = versions[first + 1].name;
+    int w1 = strlen(single) + 4, w2 = strlen(parallel) + 4;
+    bool hasLinear = versions[first].linear >= 0;
 
-    // Same algorithm, different hardware
-    int cpu = v < FIRST_TSS ? 0 : FIRST_TSS;
-    printSpeedup(&times[cpu], t, 10);
-    printSpeedup(&times[cpu + 1], t, 12);
-    // Same hardware, different algorithm
-    int linear = versions[v].linear;
-    printSpeedup(linear >= 0 ? &times[linear] : NULL, t, 10);
+    printf("%s\n", title);
+    printf("%-17s %9s %9s %9s %9s %9s  vs %s  vs %s", "version", "copy in", "kernel", "copy out",
+           "total", "Mpkt/s", single, parallel);
+    if (hasLinear) printf("  %-22s", "vs linear search");
+    printf("  check\n");
 
-    printf("   %s\n", ok ? "ok" : "WRONG");
+    for (int v = first; v < last; v++) {
+        const Times &t = times[v];
+        printf("%-17s", versions[v].name);
+        if (t.total == 0) { printf(" not available for this input\n"); continue; }
+        printTime(t.copyIn);
+        printTime(t.kernel);
+        printTime(t.copyOut);
+        printTime(t.total);
+        printf(" %9.2f", nPackets / t.total / 1e3);
+        printSpeedup(times[first], t, w1);
+        printSpeedup(times[first + 1], t, w2);
+        if (hasLinear) {
+            int linear = versions[v].linear;
+            printSpeedup(times[linear], t, 8);
+            printf(" %-14s", versions[linear].name);
+        }
+        printf("  %s\n", ok[v] ? "ok" : "WRONG");
+    }
+    printf("\n");
 }
 
 int main(int argc, char **argv) {
@@ -107,11 +121,8 @@ int main(int argc, char **argv) {
     printf("\n%d rules, %d packets (%.1f%% match a rule), %d threads per block\n", nRules, nPackets,
            100.0 * matched / nPackets, blockSize);
     printf("Times in ms, median of %d runs\n\n", REPEAT);
-    printf("%-17s %9s %9s %9s %9s %9s %10s %12s %10s   %s\n", "version", "copy in", "kernel",
-           "copy out", "total", "Mpkt/s", "vs 1 core", "vs all cores", "vs linear", "check");
-    for (int v = 0; v < nVersions; v++)
-        printRow(v, times, nPackets, ok[v]);
-    printf("\n");
+    printTable("LINEAR SEARCH", 0, FIRST_TSS, times, ok, nPackets);
+    printTable("TUPLE SPACE SEARCH", FIRST_TSS, nVersions, times, ok, nPackets);
 
     free(rules);
     free(packets);
