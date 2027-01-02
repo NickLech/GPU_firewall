@@ -10,19 +10,24 @@
 struct Version {
     const char *name;
     Times (*classify)(const Input &in, int *result);
+    int linear;  // index of the same version with linear search, or -1
 };
 
+// Each algorithm starts with its two CPU versions: one core, then all cores.
+// The very first version is also the reference for the results.
 static const Version versions[] = {
-    {"cpu-single", cpuSingle},
-    {"cpu-parallel", cpuParallel},
-    {"gpu-naive", gpuNaive},
-    {"gpu-constant", gpuConstant},
-    {"gpu-pinned", gpuPinned},
-    {"gpu-streams", gpuStreams},
-    {"cpu-tss-single", cpuTssSingle},
-    {"cpu-tss-parallel", cpuTssParallel},
-    {"gpu-tss-naive", gpuTssNaive},
+    {"cpu-single", cpuSingle, -1},
+    {"cpu-parallel", cpuParallel, -1},
+    {"gpu-naive", gpuNaive, -1},
+    {"gpu-constant", gpuConstant, -1},
+    {"gpu-pinned", gpuPinned, -1},
+    {"gpu-streams", gpuStreams, -1},
+    {"cpu-tss-single", cpuTssSingle, 0},
+    {"cpu-tss-parallel", cpuTssParallel, 1},
+    {"gpu-tss-naive", gpuTssNaive, 2},
 };
+
+#define FIRST_TSS 6  // index of cpu-tss-single
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
 
@@ -41,18 +46,30 @@ static void printTime(double ms) {
     else        printf(" %9s", "-");
 }
 
-static void printRow(const char *name, const Times &t, int nPackets, const Times &cpu1,
-                     const Times &cpuAll, bool ok) {
-    printf("%-17s", name);
+// Speedup over another version, or "-" if there is nothing to compare with.
+static void printSpeedup(const Times *other, const Times &t, int width) {
+    if (other && other->total > 0) printf(" %*.2fx", width - 1, other->total / t.total);
+    else                           printf(" %*s", width, "-");
+}
+
+static void printRow(int v, const Times *times, int nPackets, bool ok) {
+    const Times &t = times[v];
+    printf("%-17s", versions[v].name);
     if (t.total == 0) { printf(" not available for this input\n"); return; }
     printTime(t.copyIn);
     printTime(t.kernel);
     printTime(t.copyOut);
     printTime(t.total);
     printf(" %9.2f", nPackets / t.total / 1e3);
-    printf(" %9.2fx", cpu1.total / t.total);
-    if (cpuAll.total > 0) printf(" %11.2fx", cpuAll.total / t.total);
-    else                  printf(" %12s", "-");
+
+    // Same algorithm, different hardware
+    int cpu = v < FIRST_TSS ? 0 : FIRST_TSS;
+    printSpeedup(&times[cpu], t, 10);
+    printSpeedup(&times[cpu + 1], t, 12);
+    // Same hardware, different algorithm
+    int linear = versions[v].linear;
+    printSpeedup(linear >= 0 ? &times[linear] : NULL, t, 10);
+
     printf("   %s\n", ok ? "ok" : "WRONG");
 }
 
@@ -90,10 +107,10 @@ int main(int argc, char **argv) {
     printf("\n%d rules, %d packets (%.1f%% match a rule), %d threads per block\n", nRules, nPackets,
            100.0 * matched / nPackets, blockSize);
     printf("Times in ms, median of %d runs\n\n", REPEAT);
-    printf("%-17s %9s %9s %9s %9s %9s %10s %12s   %s\n", "version", "copy in", "kernel", "copy out",
-           "total", "Mpkt/s", "vs 1 core", "vs all cores", "check");
+    printf("%-17s %9s %9s %9s %9s %9s %10s %12s %10s   %s\n", "version", "copy in", "kernel",
+           "copy out", "total", "Mpkt/s", "vs 1 core", "vs all cores", "vs linear", "check");
     for (int v = 0; v < nVersions; v++)
-        printRow(versions[v].name, times[v], nPackets, times[0], times[1], ok[v]);
+        printRow(v, times, nPackets, ok[v]);
     printf("\n");
 
     free(rules);
