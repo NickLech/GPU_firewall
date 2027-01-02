@@ -25,6 +25,7 @@ static const Version versions[] = {
     {"cpu-tss-single", cpuTssSingle, 0},
     {"cpu-tss-parallel", cpuTssParallel, 1},
     {"gpu-tss-naive", gpuTssNaive, 2},
+    {"gpu-tss-constant", gpuTssConstant, 3},
 };
 
 #define FIRST_TSS 6  // index of cpu-tss-single
