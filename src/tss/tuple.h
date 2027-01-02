@@ -47,3 +47,8 @@ __host__ __device__ inline int tupleSearch(const Packet &p, const Rule *rules, c
 
 // Returns false if there are more than MAX_TUPLES tuples. Free table.slots after use.
 bool buildTuples(const Rule *rules, int nRules, TupleTable &table);
+
+// Defined in tss/gpu/naive.cu, also used by pinned.cu
+__global__ void tssNaiveKernel(const Packet *packets, int nPackets, const Rule *rules,
+                               const Tuple *tuples, int nTuples,
+                               const int *slots, uint32_t nSlots, int *result);

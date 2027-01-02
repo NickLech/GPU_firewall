@@ -26,6 +26,7 @@ static const Version versions[] = {
     {"cpu-tss-parallel", cpuTssParallel, 1},
     {"gpu-tss-naive", gpuTssNaive, 2},
     {"gpu-tss-constant", gpuTssConstant, 3},
+    {"gpu-tss-pinned", gpuTssPinned, 4},
     {"gpu-tss-streams", gpuTssStreams, 5},
 };
 
