@@ -21,6 +21,7 @@ static const Version versions[] = {
     {"gpu-streams", gpuStreams},
     {"cpu-tss-single", cpuTssSingle},
     {"cpu-tss-parallel", cpuTssParallel},
+    {"gpu-tss-naive", gpuTssNaive},
 };
 
 static const int nVersions = sizeof(versions) / sizeof(versions[0]);
@@ -43,7 +44,7 @@ static void printTime(double ms) {
 static void printRow(const char *name, const Times &t, int nPackets, const Times &cpu1,
                      const Times &cpuAll, bool ok) {
     printf("%-17s", name);
-    if (t.total == 0) { printf(" not implemented\n"); return; }
+    if (t.total == 0) { printf(" not available for this input\n"); return; }
     printTime(t.copyIn);
     printTime(t.kernel);
     printTime(t.copyOut);
